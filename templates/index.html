@@ -1,561 +1,322 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Agrocore Solutions PLC</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <title>Agrocore Solutions PLC — Your Partner in Business Growth</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --green-deep:   #0d3b1e;
-      --green-mid:    #1a6b38;
-      --green-fresh:  #2ea84f;
-      --green-light:  #6fcf8a;
-      --gold:         #c9a84c;
-      --cream:        #f8f4ee;
-      --white:        #ffffff;
-      --text-dark:    #0d1f12;
-      --text-muted:   #5a7a63;
+      --g1: #0a2e14;
+      --g2: #145a2e;
+      --g3: #1e8a46;
+      --g4: #2db55d;
+      --g5: #72d98a;
+      --g6: #d4f0db;
+      --g7: #f0faf3;
+      --white: #ffffff;
+      --text: #0d1f12;
+      --muted: #4a6b54;
+      --border: rgba(30,138,70,0.15);
     }
 
     html { scroll-behavior: smooth; }
+    body { font-family: 'Outfit', sans-serif; background: var(--white); color: var(--text); overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--g7); }
+    ::-webkit-scrollbar-thumb { background: var(--g3); border-radius: 2px; }
 
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--cream);
-      color: var(--text-dark);
-      overflow-x: hidden;
-    }
-
-    /* ─── NAV ─── */
+    /* ── NAV ── */
     nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 1.2rem 5%;
-      background: rgba(13, 59, 30, 0.96);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(110,207,138,0.15);
+      padding: 0 5%; height: 72px;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.3s;
     }
-    .nav-logo {
-      display: flex; align-items: center; gap: 0.7rem;
-    }
+    nav.scrolled { box-shadow: 0 4px 30px rgba(10,46,20,0.1); }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
     .nav-logo-icon {
-      width: 38px; height: 38px;
-      background: var(--green-fresh);
-      border-radius: 8px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.2rem;
-    }
-    .nav-logo span {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.2rem;
-      color: var(--white);
-      letter-spacing: 0.02em;
-    }
-    .nav-links {
-      display: flex; gap: 2.2rem; list-style: none;
-    }
-    .nav-links a {
-      color: rgba(255,255,255,0.75);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      transition: color 0.25s;
-    }
-    .nav-links a:hover { color: var(--green-light); }
-    .nav-cta {
-      background: var(--green-fresh);
-      color: var(--white) !important;
-      padding: 0.55rem 1.3rem;
-      border-radius: 6px;
-      transition: background 0.25s !important;
-    }
-    .nav-cta:hover { background: var(--green-light) !important; color: var(--green-deep) !important; }
-
-    /* ─── HERO ─── */
-    #hero {
-      min-height: 100vh;
-      background: var(--green-deep);
-      display: flex; align-items: center;
-      position: relative; overflow: hidden;
-      padding: 120px 5% 80px;
-    }
-    .hero-bg-pattern {
-      position: absolute; inset: 0; opacity: 0.04;
-      background-image: radial-gradient(circle, #6fcf8a 1px, transparent 1px);
-      background-size: 36px 36px;
-    }
-    .hero-blob {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.18;
-    }
-    .hero-blob-1 {
-      width: 500px; height: 500px;
-      background: var(--green-fresh);
-      top: -100px; right: -100px;
-    }
-    .hero-blob-2 {
-      width: 300px; height: 300px;
-      background: var(--gold);
-      bottom: -50px; left: 20%;
-    }
-    .hero-content {
-      position: relative; z-index: 2;
-      max-width: 680px;
-      animation: fadeUp 0.9s ease both;
-    }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      background: rgba(46,168,79,0.15);
-      border: 1px solid rgba(46,168,79,0.35);
-      color: var(--green-light);
-      padding: 0.4rem 1rem;
-      border-radius: 100px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 1.8rem;
-    }
-    .hero-badge::before { content: '🌿'; }
-    h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.8rem, 6vw, 5rem);
-      font-weight: 900;
-      color: var(--white);
-      line-height: 1.1;
-      margin-bottom: 1.5rem;
-    }
-    h1 em {
-      font-style: normal;
-      color: var(--green-fresh);
-    }
-    .hero-sub {
-      font-size: 1.1rem;
-      color: rgba(255,255,255,0.65);
-      line-height: 1.75;
-      margin-bottom: 2.5rem;
-      max-width: 520px;
-    }
-    .hero-actions {
-      display: flex; gap: 1rem; flex-wrap: wrap;
-    }
-    .btn-primary {
-      background: var(--green-fresh);
-      color: var(--white);
-      padding: 0.9rem 2rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: transform 0.2s, background 0.2s;
-      display: inline-flex; align-items: center; gap: 0.5rem;
-    }
-    .btn-primary:hover { background: var(--green-light); color: var(--green-deep); transform: translateY(-2px); }
-    .btn-outline {
-      border: 1.5px solid rgba(255,255,255,0.3);
-      color: var(--white);
-      padding: 0.9rem 2rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 500;
-      font-size: 0.95rem;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .btn-outline:hover { border-color: var(--green-light); background: rgba(110,207,138,0.08); }
-
-    .hero-stats {
-      position: absolute; bottom: 60px; right: 5%;
-      display: flex; gap: 2.5rem;
-      animation: fadeUp 0.9s 0.3s ease both;
-    }
-    .stat { text-align: center; }
-    .stat-num {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.2rem;
-      font-weight: 700;
-      color: var(--green-fresh);
-    }
-    .stat-label {
-      font-size: 0.78rem;
-      color: rgba(255,255,255,0.5);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    /* ─── SECTION SHARED ─── */
-    section { padding: 100px 5%; }
-    .section-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--green-fresh);
-      margin-bottom: 0.8rem;
-    }
-    .section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 700;
-      color: var(--text-dark);
-      line-height: 1.2;
-      margin-bottom: 1.2rem;
-    }
-    .section-desc {
-      font-size: 1.05rem;
-      color: var(--text-muted);
-      line-height: 1.8;
-      max-width: 560px;
-    }
-
-    /* ─── ABOUT ─── */
-    #about {
-      background: var(--white);
-    }
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5rem;
-      align-items: center;
-    }
-    .about-visual {
-      position: relative;
-    }
-    .about-card {
-      background: var(--green-deep);
-      border-radius: 20px;
-      padding: 3rem;
-      color: var(--white);
-      position: relative;
-      overflow: hidden;
-    }
-    .about-card::before {
-      content: '';
-      position: absolute;
-      width: 200px; height: 200px;
-      background: var(--green-fresh);
-      border-radius: 50%;
-      top: -60px; right: -60px;
-      opacity: 0.2;
-    }
-    .about-card-icon {
-      font-size: 3rem; margin-bottom: 1.5rem;
-    }
-    .about-card h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.6rem;
-      margin-bottom: 1rem;
-    }
-    .about-card p {
-      color: rgba(255,255,255,0.7);
-      line-height: 1.75;
-      font-size: 0.95rem;
-    }
-    .about-location {
-      margin-top: 1.5rem;
-      display: flex; align-items: center; gap: 0.5rem;
-      color: var(--green-light);
-      font-size: 0.9rem;
-      font-weight: 500;
-    }
-    .about-pillars {
-      display: flex; flex-direction: column; gap: 1.5rem;
-      margin-top: 2.5rem;
-    }
-    .pillar {
-      display: flex; gap: 1rem; align-items: flex-start;
-    }
-    .pillar-icon {
-      width: 44px; height: 44px; flex-shrink: 0;
-      background: rgba(46,168,79,0.1);
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--g2), var(--g4));
       border-radius: 10px;
       display: flex; align-items: center; justify-content: center;
-      font-size: 1.2rem;
+      font-size: 1.3rem;
+      box-shadow: 0 4px 12px rgba(30,138,70,0.3);
     }
-    .pillar-text h4 {
-      font-size: 1rem; font-weight: 600; margin-bottom: 0.3rem;
-    }
-    .pillar-text p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
+    .nav-logo-text strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 700; color: var(--g1); }
+    .nav-logo-text span { font-size: 0.65rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+    .nav-links a { font-size: 0.88rem; font-weight: 500; color: var(--muted); text-decoration: none; position: relative; transition: color 0.2s; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; right: 0; height: 2px; background: var(--g3); transform: scaleX(0); transition: transform 0.25s; }
+    .nav-links a:hover { color: var(--g2); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-btn { background: var(--g2) !important; color: var(--white) !important; padding: 0.6rem 1.4rem; border-radius: 8px; font-weight: 600 !important; }
+    .nav-btn::after { display: none !important; }
+    .nav-btn:hover { background: var(--g3) !important; }
 
-    /* ─── SERVICES ─── */
-    #services { background: var(--cream); }
-    .services-header {
-      display: flex; justify-content: space-between; align-items: flex-end;
-      margin-bottom: 3.5rem; flex-wrap: wrap; gap: 1.5rem;
-    }
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-    }
-    .service-card {
-      background: var(--white);
-      border-radius: 16px;
-      padding: 2.2rem;
-      border: 1px solid rgba(0,0,0,0.06);
-      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
-      position: relative;
-      overflow: hidden;
-    }
-    .service-card::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--green-fresh), var(--green-light));
-      transform: scaleX(0);
-      transition: transform 0.3s;
-    }
-    .service-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 50px rgba(13,59,30,0.12);
-      border-color: rgba(46,168,79,0.2);
-    }
-    .service-card:hover::after { transform: scaleX(1); }
-    .service-num {
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--green-fresh);
-      text-transform: uppercase;
-      margin-bottom: 1.2rem;
-    }
-    .service-icon {
-      font-size: 2.2rem; margin-bottom: 1rem;
-    }
-    .service-card h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin-bottom: 0.8rem;
-      color: var(--text-dark);
-    }
-    .service-card p {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      line-height: 1.7;
-    }
+    .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--g1); border-radius: 2px; transition: transform 0.3s, opacity 0.3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-    /* ─── CONTACT ─── */
-    #contact {
-      background: var(--green-deep);
-      position: relative;
-      overflow: hidden;
-    }
-    #contact::before {
-      content: '';
-      position: absolute; inset: 0;
-      background-image: radial-gradient(circle, rgba(110,207,138,0.06) 1px, transparent 1px);
-      background-size: 30px 30px;
-    }
-    .contact-inner {
-      position: relative; z-index: 2;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5rem;
-      align-items: start;
-    }
-    .contact-left .section-title { color: var(--white); }
-    .contact-left .section-desc { color: rgba(255,255,255,0.6); }
-    .contact-cards {
-      display: flex; flex-direction: column; gap: 1.2rem;
-      margin-top: 2.5rem;
-    }
-    .contact-card {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 12px;
-      padding: 1.3rem 1.5rem;
-      display: flex; align-items: center; gap: 1rem;
-      text-decoration: none;
-      transition: background 0.25s, border-color 0.25s;
-    }
-    .contact-card:hover {
-      background: rgba(46,168,79,0.15);
-      border-color: rgba(46,168,79,0.4);
-    }
-    .contact-card-icon {
-      width: 42px; height: 42px; flex-shrink: 0;
-      background: rgba(46,168,79,0.2);
-      border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.2rem;
-    }
-    .contact-card-info label {
-      display: block;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: rgba(255,255,255,0.4);
-      margin-bottom: 0.2rem;
-    }
-    .contact-card-info span {
-      color: var(--white);
-      font-size: 0.95rem;
-      font-weight: 500;
-    }
-    .contact-form-side {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 20px;
-      padding: 2.5rem;
-    }
-    .contact-form-side h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.5rem;
-      color: var(--white);
-      margin-bottom: 1.8rem;
-    }
-    .form-group { margin-bottom: 1.2rem; }
-    .form-group label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: rgba(255,255,255,0.6);
-      margin-bottom: 0.5rem;
-      letter-spacing: 0.04em;
-    }
-    .form-group input,
-    .form-group textarea,
-    .form-group select {
-      width: 100%;
-      background: rgba(255,255,255,0.07);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 8px;
-      padding: 0.85rem 1rem;
-      color: var(--white);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.92rem;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-    .form-group input::placeholder,
-    .form-group textarea::placeholder { color: rgba(255,255,255,0.3); }
-    .form-group input:focus,
-    .form-group textarea:focus,
-    .form-group select:focus { border-color: var(--green-fresh); }
-    .form-group textarea { resize: vertical; min-height: 100px; }
-    .form-group select option { background: var(--green-deep); }
-    .form-submit {
-      width: 100%;
-      background: var(--green-fresh);
-      color: var(--white);
-      border: none;
-      padding: 1rem;
-      border-radius: 8px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.2s;
-      margin-top: 0.5rem;
-    }
-    .form-submit:hover { background: var(--green-light); color: var(--green-deep); transform: translateY(-2px); }
+    .mobile-menu { display: none; position: fixed; top: 72px; left: 0; right: 0; background: var(--white); border-bottom: 1px solid var(--border); padding: 1.5rem 5%; flex-direction: column; gap: 1rem; box-shadow: 0 8px 30px rgba(10,46,20,0.1); z-index: 999; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-size: 1rem; font-weight: 500; color: var(--text); text-decoration: none; padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+    .mobile-menu .mob-btn { background: var(--g2); color: var(--white); padding: 0.8rem; border-radius: 8px; text-align: center; font-weight: 600; border: none; margin-top: 0.5rem; }
 
-    /* ─── FOOTER ─── */
-    footer {
-      background: #070f0a;
-      padding: 2rem 5%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-    .footer-logo {
-      font-family: 'Playfair Display', serif;
-      color: rgba(255,255,255,0.6);
-      font-size: 1rem;
-    }
-    .footer-copy {
-      font-size: 0.8rem;
-      color: rgba(255,255,255,0.3);
-    }
-    .footer-links {
-      display: flex; gap: 1.5rem; list-style: none;
-    }
-    .footer-links a {
-      color: rgba(255,255,255,0.35);
-      text-decoration: none;
-      font-size: 0.82rem;
-      transition: color 0.2s;
-    }
-    .footer-links a:hover { color: var(--green-light); }
+    /* ── HERO ── */
+    #hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 72px; overflow: hidden; }
+    .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 80px 5% 80px 8%; position: relative; background: var(--g7); }
+    .hero-left::before { content: ''; position: absolute; width: 300px; height: 300px; background: radial-gradient(circle, rgba(45,181,93,0.15), transparent 70%); top: 10%; left: -50px; border-radius: 50%; }
+    .hero-dots { position: absolute; top: 60px; left: 40px; display: grid; grid-template-columns: repeat(5,1fr); gap: 8px; }
+    .hero-dots span { width: 4px; height: 4px; border-radius: 50%; background: var(--g4); opacity: 0.4; display: block; }
+    .hero-tag { display: inline-flex; align-items: center; gap: 6px; background: rgba(30,138,70,0.1); border: 1px solid rgba(30,138,70,0.25); color: var(--g2); padding: 0.35rem 0.9rem; border-radius: 100px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.8rem; width: fit-content; animation: fadeUp 0.7s ease both; }
+    h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.6rem, 4.5vw, 4rem); font-weight: 700; color: var(--g1); line-height: 1.12; margin-bottom: 1.4rem; animation: fadeUp 0.7s 0.1s ease both; }
+    h1 em { font-style: italic; color: var(--g3); }
+    .hero-sub { font-size: 1rem; color: var(--muted); line-height: 1.8; margin-bottom: 2.5rem; max-width: 440px; animation: fadeUp 0.7s 0.2s ease both; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.7s 0.3s ease both; }
+    .btn-green { background: var(--g2); color: var(--white); padding: 0.85rem 1.8rem; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 0.92rem; display: inline-flex; align-items: center; gap: 8px; transition: background 0.2s, transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 16px rgba(20,90,46,0.3); }
+    .btn-green:hover { background: var(--g3); transform: translateY(-2px); }
+    .btn-ghost { border: 1.5px solid var(--g3); color: var(--g2); padding: 0.85rem 1.8rem; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 0.92rem; transition: background 0.2s, transform 0.2s; }
+    .btn-ghost:hover { background: var(--g6); transform: translateY(-2px); }
+    .hero-right { position: relative; overflow: hidden; }
+    .hero-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-img-overlay { position: absolute; inset: 0; background: linear-gradient(to right, var(--g7) 0%, transparent 20%), linear-gradient(to top, rgba(10,46,20,0.4) 0%, transparent 50%); }
+    .hero-floating-card { position: absolute; bottom: 40px; left: -20px; background: var(--white); border-radius: 14px; padding: 1.2rem 1.5rem; box-shadow: 0 16px 48px rgba(10,46,20,0.18); display: flex; align-items: center; gap: 12px; animation: fadeUp 0.7s 0.5s ease both; min-width: 220px; }
+    .hfc-icon { width: 44px; height: 44px; background: linear-gradient(135deg, var(--g2), var(--g4)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+    .hfc-text strong { display: block; font-size: 1rem; font-weight: 700; color: var(--g1); }
+    .hfc-text span { font-size: 0.78rem; color: var(--muted); }
 
-    /* ─── ANIMATIONS ─── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    /* ── INFO CARDS ── */
+    #info { background: var(--white); padding: 0 5%; transform: translateY(-40px); }
+    .info-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+    .info-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 1.8rem; display: flex; gap: 1rem; align-items: flex-start; box-shadow: 0 4px 24px rgba(10,46,20,0.07); transition: transform 0.3s, box-shadow 0.3s; }
+    .info-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(10,46,20,0.12); }
+    .info-card-icon { width: 50px; height: 50px; flex-shrink: 0; background: linear-gradient(135deg, var(--g6), var(--g7)); border: 1px solid var(--border); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+    .info-card-body h4 { font-size: 0.95rem; font-weight: 700; color: var(--g1); margin-bottom: 0.5rem; }
+    .info-card-body p, .info-card-body a { font-size: 0.82rem; color: var(--muted); line-height: 1.65; text-decoration: none; display: block; }
+    .info-card-body a:hover { color: var(--g3); }
+    .info-row { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+    .send-btn { display: inline-flex; align-items: center; gap: 6px; margin-top: 0.8rem; background: var(--g2); color: var(--white); padding: 0.5rem 1.1rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: background 0.2s; }
+    .send-btn:hover { background: var(--g3); }
 
-    /* ─── MOBILE ─── */
-    @media (max-width: 768px) {
+    /* ── SHARED ── */
+    .section-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--g3); margin-bottom: 0.8rem; }
+    .section-tag::before { content: ''; display: inline-block; width: 20px; height: 2px; background: var(--g3); border-radius: 1px; }
+    .section-h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 700; color: var(--g1); line-height: 1.2; margin-bottom: 1rem; }
+    .section-p { font-size: 1rem; color: var(--muted); line-height: 1.8; max-width: 520px; }
+
+    /* ── ABOUT ── */
+    #about { padding: 80px 5%; background: var(--g7); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .about-img-wrap { position: relative; border-radius: 20px; overflow: hidden; }
+    .about-img-wrap img { width: 100%; height: 420px; object-fit: cover; border-radius: 20px; display: block; }
+    .about-badge { position: absolute; top: 24px; right: 24px; background: var(--white); border-radius: 12px; padding: 1rem 1.2rem; box-shadow: 0 8px 24px rgba(10,46,20,0.15); text-align: center; }
+    .about-badge strong { display: block; font-size: 1.8rem; font-weight: 800; color: var(--g2); font-family: 'Cormorant Garamond', serif; }
+    .about-badge span { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+    .about-pillars { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 2rem; }
+    .pillar { display: flex; gap: 1rem; align-items: flex-start; padding: 1.2rem; background: var(--white); border-radius: 12px; border: 1px solid var(--border); transition: border-color 0.2s, box-shadow 0.2s; }
+    .pillar:hover { border-color: var(--g4); box-shadow: 0 4px 16px rgba(30,138,70,0.1); }
+    .pillar-icon { width: 42px; height: 42px; flex-shrink: 0; background: linear-gradient(135deg, var(--g6), var(--g7)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+    .pillar h4 { font-size: 0.95rem; font-weight: 600; color: var(--g1); margin-bottom: 0.3rem; }
+    .pillar p { font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── SERVICES ── */
+    #services { padding: 80px 5%; background: var(--white); }
+    .services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; flex-wrap: wrap; gap: 1.5rem; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 1.5rem; }
+    .svc-card { border: 1px solid var(--border); border-radius: 16px; padding: 2rem; position: relative; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s; background: var(--white); }
+    .svc-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--g3), var(--g5)); transform: scaleX(0); transform-origin: left; transition: transform 0.35s; }
+    .svc-card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(10,46,20,0.12); border-color: rgba(30,138,70,0.3); }
+    .svc-card:hover::before { transform: scaleX(1); }
+    .svc-num { position: absolute; top: 1.5rem; right: 1.5rem; font-size: 2.5rem; font-weight: 800; font-family: 'Cormorant Garamond', serif; color: var(--g6); line-height: 1; }
+    .svc-icon { width: 52px; height: 52px; background: linear-gradient(135deg, var(--g6), var(--g7)); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1.2rem; border: 1px solid var(--border); }
+    .svc-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--g1); margin-bottom: 0.7rem; }
+    .svc-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+
+    /* ── WHY US ── */
+    #why { padding: 80px 5%; background: var(--g1); position: relative; overflow: hidden; }
+    #why::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(114,217,138,0.06) 1px, transparent 1px); background-size: 28px 28px; }
+    .why-inner { position: relative; z-index: 2; }
+    .why-header { text-align: center; margin-bottom: 3.5rem; }
+    .why-header .section-tag { justify-content: center; color: var(--g5); }
+    .why-header .section-tag::before { background: var(--g5); }
+    .why-header .section-h2 { color: var(--white); }
+    .why-header .section-p { color: rgba(255,255,255,0.6); margin: 0 auto; }
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 1.5rem; }
+    .why-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 2rem; text-align: center; transition: background 0.3s, border-color 0.3s, transform 0.3s; }
+    .why-card:hover { background: rgba(45,181,93,0.12); border-color: rgba(45,181,93,0.3); transform: translateY(-4px); }
+    .why-card-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .why-card h4 { font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 0.6rem; }
+    .why-card p { font-size: 0.83rem; color: rgba(255,255,255,0.55); line-height: 1.7; }
+
+    /* ── CTA ── */
+    #cta { background: linear-gradient(135deg, var(--g2), var(--g3)); padding: 80px 5%; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; position: relative; overflow: hidden; }
+    #cta::before { content: '🚀'; position: absolute; right: 5%; top: 50%; transform: translateY(-50%); font-size: 8rem; opacity: 0.08; }
+    .cta-text { position: relative; z-index: 2; }
+    .cta-text h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 700; color: var(--white); margin-bottom: 0.6rem; }
+    .cta-text p { color: rgba(255,255,255,0.75); font-size: 1rem; }
+    .btn-white { background: var(--white); color: var(--g2); padding: 0.9rem 2rem; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 8px; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 16px rgba(0,0,0,0.15); white-space: nowrap; position: relative; z-index: 2; }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.2); }
+
+    /* ── CONTACT ── */
+    #contact { padding: 80px 5%; background: var(--g7); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: start; }
+    .contact-items { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+    .c-item { display: flex; gap: 1rem; align-items: center; padding: 1.2rem 1.5rem; background: var(--white); border-radius: 12px; border: 1px solid var(--border); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+    .c-item:hover { border-color: var(--g4); box-shadow: 0 4px 16px rgba(30,138,70,0.1); transform: translateX(4px); }
+    .c-item-icon { width: 42px; height: 42px; flex-shrink: 0; background: linear-gradient(135deg, var(--g2), var(--g4)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+    .c-item-text label { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 2px; }
+    .c-item-text span { font-size: 0.92rem; font-weight: 600; color: var(--g1); }
+    .contact-form { background: var(--white); border-radius: 20px; padding: 2.5rem; border: 1px solid var(--border); box-shadow: 0 8px 40px rgba(10,46,20,0.08); }
+    .contact-form h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 700; color: var(--g1); margin-bottom: 0.4rem; }
+    .contact-form > p { font-size: 0.88rem; color: var(--muted); margin-bottom: 1.8rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .fg { margin-bottom: 1.1rem; }
+    .fg label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--g1); letter-spacing: 0.04em; margin-bottom: 0.45rem; }
+    .fg input, .fg textarea, .fg select { width: 100%; border: 1.5px solid var(--border); border-radius: 8px; padding: 0.8rem 1rem; font-family: 'Outfit', sans-serif; font-size: 0.9rem; color: var(--text); background: var(--g7); outline: none; transition: border-color 0.2s, background 0.2s; }
+    .fg input:focus, .fg textarea:focus, .fg select:focus { border-color: var(--g3); background: var(--white); }
+    .fg textarea { resize: vertical; min-height: 110px; }
+    .form-submit { width: 100%; background: var(--g2); color: var(--white); border: none; padding: 1rem; border-radius: 10px; font-family: 'Outfit', sans-serif; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: background 0.2s, transform 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .form-submit:hover { background: var(--g3); transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer { background: var(--g1); padding: 60px 5% 30px; }
+    .footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 3rem; margin-bottom: 3rem; }
+    .footer-brand p { font-size: 0.85rem; color: rgba(255,255,255,0.5); line-height: 1.75; max-width: 240px; margin-top: 1rem; }
+    .footer-socials { display: flex; gap: 0.7rem; margin-top: 1.2rem; }
+    .soc { width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; text-decoration: none; color: white; transition: background 0.2s; }
+    .soc:hover { background: var(--g3); }
+    .footer-col h5 { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 1rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-col ul a { font-size: 0.87rem; color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--g5); }
+    .fci { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 0.7rem; }
+    .fci span:first-child { font-size: 0.9rem; margin-top: 1px; }
+    .fci a, .fci span:last-child { font-size: 0.83rem; color: rgba(255,255,255,0.6); text-decoration: none; line-height: 1.5; }
+    .fci a:hover { color: var(--g5); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+
+    /* ── WHATSAPP ── */
+    .wa-float { position: fixed; bottom: 28px; right: 28px; z-index: 999; width: 56px; height: 56px; background: #25d366; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; text-decoration: none; box-shadow: 0 6px 24px rgba(37,211,102,0.45); transition: transform 0.2s; animation: pulse 2.5s infinite; }
+    .wa-float:hover { transform: scale(1.1); animation: none; }
+    @keyframes pulse { 0%,100% { box-shadow: 0 6px 24px rgba(37,211,102,0.45); } 50% { box-shadow: 0 6px 32px rgba(37,211,102,0.7); } }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; }
+      .hero-right { height: 300px; }
+      .hero-left { padding: 60px 5%; }
+      .hero-floating-card { left: 16px; bottom: 16px; }
+      .info-grid { grid-template-columns: 1fr; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
       .nav-links { display: none; }
-      .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
-      .hero-stats { position: static; margin-top: 3rem; flex-wrap: wrap; }
-      .services-header { flex-direction: column; align-items: flex-start; }
+      .hamburger { display: flex; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 500px) {
+      .footer-top { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-logo">
+<nav id="navbar">
+  <a href="#" class="nav-logo">
     <div class="nav-logo-icon">🌿</div>
-    <span>Agrocore Solutions</span>
-  </div>
+    <div class="nav-logo-text">
+      <strong>Agrocore Solutions</strong>
+      <span>PLC — Ethiopia</span>
+    </div>
+  </a>
   <ul class="nav-links">
-    <li><a href="#about">About</a></li>
+    <li><a href="#about">About Us</a></li>
     <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
     <li><a href="#contact">Contact</a></li>
-    <li><a href="#contact" class="nav-cta">Get In Touch</a></li>
+    <li><a href="#contact" class="nav-btn">Get Consultation →</a></li>
   </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">About Us</a>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#why" onclick="closeMobile()">Why Us</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <a href="#contact" class="mob-btn" onclick="closeMobile()">Get Consultation →</a>
+</div>
 
 <!-- HERO -->
 <section id="hero">
-  <div class="hero-bg-pattern"></div>
-  <div class="hero-blob hero-blob-1"></div>
-  <div class="hero-blob hero-blob-2"></div>
-  <div class="hero-content">
-    <div class="hero-badge">Trusted Business Solutions</div>
-    <h1>Growing Your <em>Business</em><br/>in Ethiopia</h1>
-    <p class="hero-sub">
-      Agrocore Solutions PLC delivers expert regulatory, registration, and market development services — empowering companies to establish and thrive in Ethiopia's dynamic market.
-    </p>
+  <div class="hero-left">
+    <div class="hero-dots">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="hero-tag">🌿 Trusted Business Partner</div>
+    <h1>Your Partner in<br/><em>Business Growth</em><br/>in Ethiopia</h1>
+    <p class="hero-sub">We provide professional support for company registration, regulatory compliance, and business development — helping you succeed in Ethiopia's growing market.</p>
     <div class="hero-actions">
-      <a href="#services" class="btn-primary">Explore Services ↓</a>
-      <a href="#contact" class="btn-outline">Contact Us</a>
+      <a href="#contact" class="btn-green">Get in Touch →</a>
+      <a href="#services" class="btn-ghost">Our Services</a>
     </div>
   </div>
-  <div class="hero-stats">
-    <div class="stat">
-      <div class="stat-num">5+</div>
-      <div class="stat-label">Core Services</div>
+  <div class="hero-right">
+    <img class="hero-img" src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&q=80&auto=format&fit=crop" alt="Professional office"/>
+    <div class="hero-img-overlay"></div>
+    <div class="hero-floating-card">
+      <div class="hfc-icon">📈</div>
+      <div class="hfc-text">
+        <strong>Business Growth</strong>
+        <span>Ethiopia's trusted partner</span>
+      </div>
     </div>
-    <div class="stat">
-      <div class="stat-num">100%</div>
-      <div class="stat-label">Client Focused</div>
+  </div>
+</section>
+
+<!-- INFO CARDS -->
+<section id="info">
+  <div class="info-grid">
+    <div class="info-card reveal">
+      <div class="info-card-icon">🏢</div>
+      <div class="info-card-body">
+        <h4>Agrocore Solutions PLC</h4>
+        <p>Ledeta Subcity W.05 Hayati<br/>Commercial Center<br/>Addis Ababa, Ethiopia</p>
+      </div>
     </div>
-    <div class="stat">
-      <div class="stat-num">AAA</div>
-      <div class="stat-label">Addis Ababa</div>
+    <div class="info-card reveal">
+      <div class="info-card-icon">👤</div>
+      <div class="info-card-body">
+        <h4>Hailu Meka — General Manager</h4>
+        <div class="info-row"><span>📞</span><a href="tel:+251911095672">+251 911 095 672</a></div>
+        <div class="info-row"><span>💬</span><span>WhatsApp, Telegram, WeChat</span></div>
+        <div class="info-row"><span>✉️</span><a href="mailto:hailat1999b@gmail.com">hailat1999b@gmail.com</a></div>
+      </div>
+    </div>
+    <div class="info-card reveal">
+      <div class="info-card-icon">🤝</div>
+      <div class="info-card-body">
+        <h4>Let's Connect</h4>
+        <p>We are here to help your business succeed in Ethiopia's dynamic market.</p>
+        <a href="#contact" class="send-btn">Send Message ✈</a>
+      </div>
     </div>
   </div>
 </section>
@@ -563,45 +324,29 @@
 <!-- ABOUT -->
 <section id="about">
   <div class="about-grid">
-    <div class="about-visual reveal">
-      <div class="about-card">
-        <div class="about-card-icon">🌍</div>
-        <h3>Your Trusted Partner in Ethiopia</h3>
-        <p>
-          Based in the heart of Addis Ababa, Agrocore Solutions PLC is dedicated to helping businesses navigate the Ethiopian regulatory landscape with confidence and efficiency.
-        </p>
-        <div class="about-location">
-          📍 Ledeta Subcity W.05 Hayacti, Commercial Center, Addis Ababa
-        </div>
+    <div class="about-img-wrap reveal">
+      <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=700&q=80&auto=format&fit=crop" alt="Business meeting"/>
+      <div class="about-badge">
+        <strong>100%</strong>
+        <span>Client Focused</span>
       </div>
     </div>
-    <div class="about-right reveal">
-      <div class="section-label">Who We Are</div>
-      <h2 class="section-title">Expertise That Drives Business Growth</h2>
-      <p class="section-desc">
-        We combine deep local knowledge with professional expertise to offer end-to-end business support services — from regulatory compliance to market expansion strategies.
-      </p>
+    <div class="reveal">
+      <div class="section-tag">Who We Are</div>
+      <h2 class="section-h2">Expertise That Drives Business Growth</h2>
+      <p class="section-p">Based in Addis Ababa, Agrocore Solutions PLC combines deep local knowledge with professional expertise to offer end-to-end business support services across Ethiopia.</p>
       <div class="about-pillars">
         <div class="pillar">
           <div class="pillar-icon">⚖️</div>
-          <div class="pillar-text">
-            <h4>Regulatory Expertise</h4>
-            <p>Navigating Ethiopian regulations on your behalf with precision and professionalism.</p>
-          </div>
+          <div><h4>Regulatory Expertise</h4><p>Navigating Ethiopian regulations on your behalf with precision and professionalism.</p></div>
         </div>
         <div class="pillar">
           <div class="pillar-icon">🤝</div>
-          <div class="pillar-text">
-            <h4>Client-First Approach</h4>
-            <p>Every solution is tailored to your unique business goals and operational needs.</p>
-          </div>
+          <div><h4>Client-First Approach</h4><p>Every solution is tailored to your unique business goals and operational needs.</p></div>
         </div>
         <div class="pillar">
           <div class="pillar-icon">📈</div>
-          <div class="pillar-text">
-            <h4>Market Development</h4>
-            <p>Building bridges between your business and Ethiopia's growing market opportunities.</p>
-          </div>
+          <div><h4>Market Development</h4><p>Building bridges between your business and Ethiopia's growing market opportunities.</p></div>
         </div>
       </div>
     </div>
@@ -612,104 +357,128 @@
 <section id="services">
   <div class="services-header">
     <div>
-      <div class="section-label reveal">What We Offer</div>
-      <h2 class="section-title reveal">Our Core Services</h2>
+      <div class="section-tag reveal">What We Offer</div>
+      <h2 class="section-h2 reveal">Our Core Services</h2>
     </div>
-    <p class="section-desc reveal" style="max-width:360px; font-size:0.95rem;">
-      Comprehensive business solutions designed to simplify operations and accelerate your growth in Ethiopia.
-    </p>
+    <p class="section-p reveal" style="font-size:0.92rem;max-width:320px;">Comprehensive solutions designed to simplify operations and accelerate your growth.</p>
   </div>
   <div class="services-grid">
-    <div class="service-card reveal">
-      <div class="service-num">01</div>
-      <div class="service-icon">⚖️</div>
+    <div class="svc-card reveal">
+      <div class="svc-num">01</div>
+      <div class="svc-icon">⚖️</div>
       <h3>Regulatory Representation</h3>
-      <p>We act as your official representative with Ethiopian regulatory bodies, ensuring full compliance and seamless communication on your behalf.</p>
+      <p>We represent your business with regulatory bodies and ensure full compliance with Ethiopian law.</p>
     </div>
-    <div class="service-card reveal">
-      <div class="service-num">02</div>
-      <div class="service-icon">📋</div>
+    <div class="svc-card reveal">
+      <div class="svc-num">02</div>
+      <div class="svc-icon">📋</div>
       <h3>Registration Management</h3>
-      <p>End-to-end management of your business registration processes — fast, accurate, and stress-free from documentation to approval.</p>
+      <p>End-to-end support for company and business registration — fast, accurate, and stress-free.</p>
     </div>
-    <div class="service-card reveal">
-      <div class="service-num">03</div>
-      <div class="service-icon">🏢</div>
+    <div class="svc-card reveal">
+      <div class="svc-num">03</div>
+      <div class="svc-icon">🏢</div>
       <h3>Company Establishment Support</h3>
-      <p>Complete guidance and hands-on support for setting up your company in Ethiopia, covering all legal and administrative requirements.</p>
+      <p>Complete assistance in setting up your business in Ethiopia, covering all legal and administrative requirements.</p>
     </div>
-    <div class="service-card reveal">
-      <div class="service-num">04</div>
-      <div class="service-icon">📣</div>
+    <div class="svc-card reveal">
+      <div class="svc-num">04</div>
+      <div class="svc-icon">📣</div>
       <h3>Marketing Support</h3>
-      <p>Strategic marketing assistance to help you position your brand, reach your target audience, and grow your presence in the Ethiopian market.</p>
+      <p>Strategic marketing solutions to help your business grow and reach the right audience in Ethiopia.</p>
     </div>
-    <div class="service-card reveal">
-      <div class="service-num">05</div>
-      <div class="service-icon">🎓</div>
+    <div class="svc-card reveal">
+      <div class="svc-num">05</div>
+      <div class="svc-icon">🎓</div>
       <h3>Sales Channel Training</h3>
-      <p>Professional training programs to build and optimize your sales channels, equipping your team to perform at the highest level.</p>
+      <p>Professional training programs to build and optimize your sales channels for peak performance.</p>
     </div>
-    <div class="service-card reveal" style="background: var(--green-deep); border-color: transparent;">
-      <div class="service-icon">💼</div>
-      <h3 style="color:var(--white);">Ready to Work Together?</h3>
-      <p style="color:rgba(255,255,255,0.65); margin-bottom:1.5rem;">Let's discuss how Agrocore Solutions can help your business grow in Ethiopia.</p>
-      <a href="#contact" class="btn-primary" style="font-size:0.88rem; padding:0.7rem 1.4rem;">Get In Touch →</a>
+    <div class="svc-card reveal" style="background:linear-gradient(135deg,var(--g2),var(--g3));border-color:transparent;">
+      <div class="svc-icon" style="background:rgba(255,255,255,0.15);border-color:rgba(255,255,255,0.2);">💼</div>
+      <h3 style="color:var(--white);">Ready to Get Started?</h3>
+      <p style="color:rgba(255,255,255,0.7);margin-bottom:1.5rem;">Let's discuss how Agrocore Solutions can help your business thrive.</p>
+      <a href="#contact" class="btn-white" style="font-size:0.85rem;padding:0.65rem 1.3rem;">Contact Us Today →</a>
     </div>
   </div>
 </section>
 
+<!-- WHY US -->
+<section id="why">
+  <div class="why-inner">
+    <div class="why-header">
+      <div class="section-tag">Why Choose Us</div>
+      <h2 class="section-h2">The Agrocore Advantage</h2>
+      <p class="section-p">We don't just offer services — we become your long-term partner in building a successful business in Ethiopia.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-card-icon">🎯</div>
+        <h4>Local Expertise</h4>
+        <p>Deep understanding of Ethiopian business regulations, culture, and market dynamics.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-card-icon">⚡</div>
+        <h4>Fast & Reliable</h4>
+        <p>We handle complex processes efficiently so you can focus on running your business.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-card-icon">🔒</div>
+        <h4>Trusted & Transparent</h4>
+        <p>Clear communication and honest guidance at every step of the process.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-card-icon">🌍</div>
+        <h4>International Ready</h4>
+        <p>Supporting both local and foreign businesses entering the Ethiopian market.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-text reveal">
+    <h2>Ready to Grow Your Business?</h2>
+    <p>Partner with us and focus on what you do best. We'll handle the rest.</p>
+  </div>
+  <a href="#contact" class="btn-white reveal">Contact Us Today →</a>
+</section>
+
 <!-- CONTACT -->
 <section id="contact">
-  <div class="contact-inner">
-    <div class="contact-left reveal">
-      <div class="section-label" style="color:var(--green-light);">Get In Touch</div>
-      <h2 class="section-title">Let's Start a Conversation</h2>
-      <p class="section-desc">
-        Have a question or ready to take the next step? Reach out to our team directly — we'd love to hear from you.
-      </p>
-      <div class="contact-cards">
-        <a href="tel:+251911095672" class="contact-card">
-          <div class="contact-card-icon">📞</div>
-          <div class="contact-card-info">
-            <label>Phone / WhatsApp / WeChat</label>
-            <span>+251 911 095 672</span>
-          </div>
+  <div class="contact-grid">
+    <div class="reveal">
+      <div class="section-tag">Get In Touch</div>
+      <h2 class="section-h2">Let's Start a Conversation</h2>
+      <p class="section-p">Reach out directly — we'd love to hear from you and discuss how we can help your business.</p>
+      <div class="contact-items">
+        <a href="tel:+251911095672" class="c-item">
+          <div class="c-item-icon">📞</div>
+          <div class="c-item-text"><label>Phone</label><span>+251 911 095 672</span></div>
         </a>
-        <a href="mailto:hailat1999b@gmail.com" class="contact-card">
-          <div class="contact-card-icon">✉️</div>
-          <div class="contact-card-info">
-            <label>Email</label>
-            <span>hailat1999b@gmail.com</span>
-          </div>
+        <a href="https://wa.me/251911095672" class="c-item" target="_blank">
+          <div class="c-item-icon">💬</div>
+          <div class="c-item-text"><label>WhatsApp / Telegram / WeChat</label><span>+251 911 095 672</span></div>
         </a>
-        <a href="#" class="contact-card">
-          <div class="contact-card-icon">📍</div>
-          <div class="contact-card-info">
-            <label>Office Address</label>
-            <span>Ledeta Subcity W.05, Addis Ababa</span>
-          </div>
+        <a href="mailto:hailat1999b@gmail.com" class="c-item">
+          <div class="c-item-icon">✉️</div>
+          <div class="c-item-text"><label>Email</label><span>hailat1999b@gmail.com</span></div>
         </a>
-        <div class="contact-card" style="cursor:default;">
-          <div class="contact-card-icon">👤</div>
-          <div class="contact-card-info">
-            <label>Contact Person</label>
-            <span>Hailu Meka — General Manager</span>
-          </div>
+        <div class="c-item">
+          <div class="c-item-icon">📍</div>
+          <div class="c-item-text"><label>Office</label><span>Ledeta Subcity W.05 Hayati, Addis Ababa</span></div>
         </div>
       </div>
     </div>
-    <div class="contact-form-side reveal">
+    <div class="contact-form reveal">
       <h3>Send Us a Message</h3>
-      <div class="form-group">
-        <label>Full Name</label>
-        <input type="text" placeholder="Your full name" />
+      <p>Fill out the form and we'll get back to you within 24 hours.</p>
+      <div class="form-row">
+        <div class="fg"><label>First Name</label><input type="text" placeholder="Your first name"/></div>
+        <div class="fg"><label>Last Name</label><input type="text" placeholder="Your last name"/></div>
       </div>
-      <div class="form-group">
-        <label>Email Address</label>
-        <input type="email" placeholder="your@email.com" />
-      </div>
-      <div class="form-group">
+      <div class="fg"><label>Email Address</label><input type="email" placeholder="your@email.com"/></div>
+      <div class="fg">
         <label>Service Interested In</label>
         <select>
           <option value="">Select a service...</option>
@@ -720,52 +489,106 @@
           <option>Sales Channel Training</option>
         </select>
       </div>
-      <div class="form-group">
-        <label>Message</label>
-        <textarea placeholder="Tell us about your needs..."></textarea>
-      </div>
-      <button class="form-submit">Send Message →</button>
+      <div class="fg"><label>Message</label><textarea placeholder="Tell us about your business needs..."></textarea></div>
+      <button class="form-submit" onclick="handleSubmit(this)">Send Message ✈</button>
     </div>
   </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-logo">Agrocore Solutions PLC</div>
-  <p class="footer-copy">© 2025 Agrocore Solutions PLC. All rights reserved.</p>
-  <ul class="footer-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="nav-logo">
+        <div class="nav-logo-icon">🌿</div>
+        <div class="nav-logo-text">
+          <strong style="color:white;">Agrocore Solutions</strong>
+          <span>PLC — Ethiopia</span>
+        </div>
+      </div>
+      <p>Your trusted partner for business growth, regulatory compliance, and market development in Ethiopia.</p>
+      <div class="footer-socials">
+        <a href="#" class="soc">f</a>
+        <a href="#" class="soc">in</a>
+        <a href="#" class="soc">𝕏</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Our Services</h5>
+      <ul>
+        <li><a href="#services">Regulatory Representation</a></li>
+        <li><a href="#services">Registration Management</a></li>
+        <li><a href="#services">Company Establishment</a></li>
+        <li><a href="#services">Marketing Support</a></li>
+        <li><a href="#services">Sales Channel Training</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact Us</h5>
+      <div class="fci"><span>📞</span><a href="tel:+251911095672">+251 911 095 672</a></div>
+      <div class="fci"><span>💬</span><span>WhatsApp, Telegram, WeChat</span></div>
+      <div class="fci"><span>✉️</span><a href="mailto:hailat1999b@gmail.com">hailat1999b@gmail.com</a></div>
+      <div class="fci"><span>📍</span><span>Ledeta Subcity W.05, Addis Ababa</span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Agrocore Solutions PLC. All rights reserved.</p>
+    <p>Addis Ababa, Ethiopia</p>
+  </div>
 </footer>
 
+<a href="https://wa.me/251911095672" class="wa-float" target="_blank" title="Chat on WhatsApp">💬</a>
+
 <script>
+  // Nav scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  function closeMobile() {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  }
+
   // Scroll reveal
   const reveals = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver((entries) => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('visible'), i * 80);
-        observer.unobserve(e.target);
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 90);
+        observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.1 });
   reveals.forEach(el => observer.observe(el));
 
-  // Nav background on scroll
-  const nav = document.querySelector('nav');
-  window.addEventListener('scroll', () => {
-    nav.style.background = window.scrollY > 50
-      ? 'rgba(13, 59, 30, 0.98)'
-      : 'rgba(13, 59, 30, 0.96)';
-  });
-
-  // Form submit (placeholder)
-  document.querySelector('.form-submit').addEventListener('click', () => {
-    alert('Thank you for your message! We will get back to you shortly.');
-  });
+  // Form submit feedback
+  function handleSubmit(btn) {
+    btn.textContent = '✅ Message Sent!';
+    btn.style.background = '#1e8a46';
+    setTimeout(() => {
+      btn.textContent = 'Send Message ✈';
+      btn.style.background = '';
+    }, 3000);
+  }
 </script>
-
 </body>
 </html>
